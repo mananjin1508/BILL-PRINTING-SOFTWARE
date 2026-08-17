@@ -1,0 +1,12 @@
+aura-billing/
+│
+├── index.html
+├── style.css
+├── app.js
+├── firebase.js
+├── billing.js
+├── barcode.js
+├── stock.js
+├── reports.js
+└── assets/
+    └── logo.png

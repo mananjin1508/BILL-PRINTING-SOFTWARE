@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AURA Premium Nuts | Billing System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- APP WRAPPER -->
+    <!-- ============================= -->
+
+    <div class="app">
+
+        <!-- ============================= -->
+        <!-- SIDEBAR -->
+        <!-- ============================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    <img
+                        src="assets/logo.png"
+                        alt="AURA Premium Nuts"
+                    >
+                </div>
+
+                <div class="brand-text">
+                    <h2>AURA</h2>
+                    <span>PREMIUM NUTS</span>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <button
+                    class="nav-item active"
+                    data-page="dashboardPage"
+                >
+                    <span>⌂</span>
+                    Dashboard
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="billingPage"
+                >
+                    <span>₹</span>
+                    New Bill
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="barcodePage"
+                >
+                    <span>▥</span>
+                    Barcode Registration
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="productsPage"
+                >
+                    <span>◫</span>
+                    Products
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="stockPage"
+                >
+                    <span>▦</span>
+                    Stock
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="purchasePage"
+                >
+                    <span>⇩</span>
+                    Purchases
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="customersPage"
+                >
+                    <span>♙</span>
+                    Customer Data
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="billsPage"
+                >
+                    <span>▤</span>
+                    Bills
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="expensesPage"
+                >
+                    <span>₹</span>
+                    Expenses
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="reportsPage"
+                >
+                    <span>▧</span>
+                    Reports
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="settingsPage"
+                >
+                    <span>⚙</span>
+                    Settings
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- ============================= -->
+        <!-- MAIN -->
+        <!-- ============================= -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <button
+                    id="menuButton"
+                    class="menu-button"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                    <p class="topbar-subtitle">
+                        AURA Premium Nuts Billing & Inventory
+                    </p>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="live-clock">
+                        <strong id="currentDate">
+                            --
+                        </strong>
+
+                        <span id="currentTime">
+                            --
+                        </span>
+                    </div>
+
+                    <button class="profile-button">
+                        Admin
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ============================= -->
+            <!-- DASHBOARD -->
+            <!-- ============================= -->
+
+            <section
+                id="dashboardPage"
+                class="page active-page"
+            >
+
+                <div class="welcome-card">
+
+                    <div>
+
+                        <span class="small-label">
+                            AURA PREMIUM NUTS
+                        </span>
+
+                        <h2>
+                            Billing Dashboard
+                        </h2>
+
+                        <p>
+                            Sales, purchases, customers and stock
+                            from one dashboard.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary-btn"
+                        data-open-page="billingPage"
+                    >
+                        + Create New Bill
+                    </button>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Today's Sales</span>
+                        <h3 id="todaySales">
+                            ₹0
+                        </h3>
+                        <p id="todayBillCount">
+                            0 Bills
+                        </p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Monthly Sales</span>
+                        <h3 id="monthSales">
+                            ₹0
+                        </h3>
+                        <p>Current Month</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Monthly Purchases</span>
+                        <h3 id="monthPurchases">
+                            ₹0
+                        </h3>
+                        <p>Stock Purchased</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Monthly Expenses</span>
+                        <h3 id="monthExpenses">
+                            ₹0
+                        </h3>
+                        <p>Other Expenses</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Gross Profit</span>
+                        <h3 id="grossProfit">
+                            ₹0
+                        </h3>
+                        <p>Before Other Expenses</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Estimated Net Profit</span>
+                        <h3 id="netProfit">
+                            ₹0
+                        </h3>
+                        <p>Current Month</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Total Customers</span>
+                        <h3 id="totalCustomers">
+                            0
+                        </h3>
+                        <p>Billed Customers</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Low Stock</span>
+                        <h3 id="lowStockCount">
+                            0
+                        </h3>
+                        <p>Products Need Stock</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Recent Bills</h3>
+                                <p>Latest invoices</p>
+                            </div>
+
+                            <button
+                                class="text-btn"
+                                data-open-page="billsPage"
+                            >
+                                View All
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="recentBills"
+                            class="table-wrapper"
+                        >
+
+                            <table>
+
+                                <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Time</th>
+                                </tr>
+                                </thead>
+
+                                <tbody id="recentBillsBody">
+
+                                <tr>
+                                    <td colspan="4">
+                                        No bills yet
+                                    </td>
+                                </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Low Stock Alert</h3>
+                                <p>Products requiring attention</p>
+                            </div>
+                        </div>
+
+                        <div id="lowStockList">
+                            <p class="empty-text">
+                                No low stock products.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- NEW BILL -->
+            <!-- ============================= -->
+
+            <section
+                id="billingPage"
+                class="page"
+            >
+
+                <div class="billing-layout">
+
+                    <!-- LEFT -->
+
+                    <div class="billing-main">
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h3>Customer Details</h3>
+                                    <p>
+                                        Search existing customer or create new.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Mobile Number</label>
+
+                                    <input
+                                        id="customerPhone"
+                                        type="tel"
+                                        placeholder="Enter mobile number"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>Customer Name</label>
+
+                                    <input
+                                        id="customerName"
+                                        type="text"
+                                        placeholder="Customer name"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>Email</label>
+
+                                    <input
+                                        id="customerEmail"
+                                        type="email"
+                                        placeholder="Email address"
+                                    >
+                                </div>
+
+
+                                <div class="form-group full-width">
+                                    <label>Address</label>
+
+                                    <textarea
+                                        id="customerAddress"
+                                        placeholder="Customer address"
+                                    ></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BARCODE -->
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h3>Add Products</h3>
+                                    <p>
+                                        Scan barcode or add manually.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="billing-actions">
+
+                                <input
+                                    id="billingBarcodeInput"
+                                    type="text"
+                                    placeholder="Scan barcode here"
+                                    autocomplete="off"
+                                >
+
+
+                                <button
+                                    id="openCameraScanner"
+                                    class="primary-btn"
+                                >
+                                    📷 Scan Barcode
+                                </button>
+
+
+                                <button
+                                    id="manualAddItemButton"
+                                    class="secondary-btn"
+                                >
+                                    + Manual Item
+                                </button>
+
+                            </div>
+
+
+                            <div
+                                id="billingCameraBox"
+                                class="camera-box hidden"
+                            >
+
+                              <div id="billingReader"></div>
+
+                                <button
+                                    id="closeBillingCamera"
+                                    class="danger-btn"
+                                >
+                                    Close Camera
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BILL ITEMS -->
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h3>Bill Items</h3>
+                                    <p>
+                                        Edit quantity, weight, rate or discount.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="table-wrapper">
+
+                                <table class="bill-table">
+
+                                    <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Qty / Weight</th>
+                                        <th>Rate</th>
+                                        <th>Discount</th>
+                                        <th>GST</th>
+                                        <th>Total</th>
+                                        <th></th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody id="billItemsBody">
+
+                                    <tr id="emptyBillRow">
+                                        <td colspan="7">
+                                            Scan barcode or add an item.
+                                        </td>
+                                    </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT BILL SUMMARY -->
+
+                    <div class="billing-summary">
+
+                        <div class="panel sticky-panel">
+
+                            <h3>Bill Summary</h3>
+
+
+                            <div class="invoice-info">
+
+                                <div>
+                                    <span>Invoice No.</span>
+                                    <strong id="invoiceNumber">
+                                        AUTO
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Date</span>
+                                    <strong id="invoiceDate">
+                                        --
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="summary-line">
+                                <span>Subtotal</span>
+                                <strong id="billSubtotal">
+                                    ₹0.00
+                                </strong>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Bill Discount</label>
+
+                                <div class="inline-input">
+
+                                    <input
+                                        id="billDiscount"
+                                        type="number"
+                                        min="0"
+                                        value="0"
+                                    >
+
+                                    <select id="billDiscountType">
+                                        <option value="amount">
+                                            ₹
+                                        </option>
+
+                                        <option value="percentage">
+                                            %
+                                        </option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Packing Charge</label>
+
+                                <input
+                                    id="packingCharge"
+                                    type="number"
+                                    min="0"
+                                    value="0"
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Delivery Charge</label>
+
+                                <input
+                                    id="deliveryCharge"
+                                    type="number"
+                                    min="0"
+                                    value="0"
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Other Charge</label>
+
+                                <input
+                                    id="otherCharge"
+                                    type="number"
+                                    min="0"
+                                    value="0"
+                                >
+                            </div>
+
+
+                            <div class="summary-line">
+                                <span>GST</span>
+
+                                <strong id="billGST">
+                                    ₹0.00
+                                </strong>
+                            </div>
+
+
+                            <div class="summary-total">
+                                <span>Grand Total</span>
+
+                                <strong id="grandTotal">
+                                    ₹0.00
+                                </strong>
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Payment Method</label>
+
+                                <select id="paymentMethod">
+
+                                    <option value="cash">
+                                        Cash
+                                    </option>
+
+                                    <option value="upi">
+                                        UPI
+                                    </option>
+
+                                    <option value="card">
+                                        Card
+                                    </option>
+
+                                    <option value="bank">
+                                        Bank Transfer
+                                    </option>
+
+                                    <option value="credit">
+                                        Credit
+                                    </option>
+
+                                    <option value="mixed">
+                                        Mixed Payment
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="bill-buttons">
+
+                                <button
+                                    id="holdBillButton"
+                                    class="secondary-btn"
+                                >
+                                    Hold Bill
+                                </button>
+
+
+                                <button
+                                    id="saveBillButton"
+                                    class="primary-btn"
+                                >
+                                    Save Bill
+                                </button>
+
+
+                                <button
+                                    id="savePrintButton"
+                                    class="success-btn"
+                                >
+                                    Save & Print
+                                </button>
+
+
+                                <button
+                                    id="eBillButton"
+                                    class="secondary-btn"
+                                >
+                                    E-Bill
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- BARCODE REGISTRATION -->
+            <!-- ============================= -->
+
+            <section
+                id="barcodePage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Barcode Registration</h2>
+
+                        <p>
+                            Register new products using barcode.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="barcode-register-top">
+
+                        <div class="form-group">
+
+                            <label>Barcode Number</label>
+
+                            <div class="barcode-input-row">
+
+                                <input
+                                    id="registerBarcode"
+                                    type="text"
+                                    placeholder="Scan or type barcode"
+                                    autocomplete="off"
+                                >
+
+                                <button
+                                    id="scanRegisterBarcode"
+                                    class="primary-btn"
+                                >
+                                    📷 Scan
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="registerCameraBox"
+                        class="camera-box hidden"
+                    >
+
+                        <div id="registerReader"></div>
+
+                        <button
+                            id="closeRegisterCamera"
+                            class="danger-btn"
+                        >
+                            Close Camera
+                        </button>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Product Name *</label>
+
+                            <input
+                                id="productName"
+                                type="text"
+                                placeholder="Example: Premium Almond"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Category</label>
+
+                            <select id="productCategory">
+
+                                <option value="">
+                                    Select Category
+                                </option>
+
+                                <option>Almond</option>
+                                <option>Cashew</option>
+                                <option>Pistachio</option>
+                                <option>Walnut</option>
+                                <option>Seeds</option>
+                                <option>Dried Fruits</option>
+                                <option>Dates</option>
+                                <option>Raisins</option>
+                                <option>Makhana</option>
+                                <option>Healthy Snacks</option>
+                                <option>Chocolate</option>
+                                <option>Gift Pack</option>
+                                <option>Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Brand</label>
+
+                            <input
+                                id="productBrand"
+                                type="text"
+                                value="AURA PREMIUM NUTS"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Unit</label>
+
+                            <select id="productUnit">
+
+                                <option value="kg">
+                                    KG
+                                </option>
+
+                                <option value="gram">
+                                    Gram
+                                </option>
+
+                                <option value="pcs">
+                                    Pcs
+                                </option>
+
+                                <option value="packet">
+                                    Packet
+                                </option>
+
+                                <option value="box">
+                                    Box
+                                </option>
+
+                                <option value="jar">
+                                    Jar
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Purchase Price *</label>
+
+                            <input
+                                id="purchasePrice"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                placeholder="₹"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Selling Price *</label>
+
+                            <input
+                                id="sellingPrice"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                placeholder="₹"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>MRP</label>
+
+                            <input
+                                id="productMRP"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                placeholder="₹"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>GST %</label>
+
+                            <input
+                                id="productGST"
+                                type="number"
+                                min="0"
+                                value="0"
+                                step="0.01"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Opening Stock</label>
+
+                            <input
+                                id="openingStock"
+                                type="number"
+                                min="0"
+                                step="0.001"
+                                value="0"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Low Stock Alert</label>
+
+                            <input
+                                id="lowStockLimit"
+                                type="number"
+                                min="0"
+                                step="0.001"
+                                value="5"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Supplier</label>
+
+                            <input
+                                id="productSupplier"
+                                type="text"
+                                placeholder="Supplier name"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Purchase Date</label>
+
+                            <input
+                                id="productPurchaseDate"
+                                type="date"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label>Product Details</label>
+
+                            <textarea
+                                id="productDetails"
+                                placeholder="Additional product information"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        id="saveProductButton"
+                        class="primary-btn large-btn"
+                    >
+                        Save Product
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- PRODUCTS -->
+            <!-- ============================= -->
+
+            <section
+                id="productsPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Products</h2>
+                        <p>Registered products and prices.</p>
+                    </div>
+
+                    <input
+                        id="productSearch"
+                        class="search-input"
+                        type="search"
+                        placeholder="Search product or barcode"
+                    >
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Barcode</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Purchase</th>
+                                <th>Selling</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="productsTableBody">
+
+                            <tr>
+                                <td colspan="7">
+                                    No products registered.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- STOCK -->
+            <!-- ============================= -->
+
+            <section
+                id="stockPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Stock Management</h2>
+
+                        <p>
+                            Add stock, remove stock and review stock history.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Barcode</th>
+                                <th>Available</th>
+                                <th>Unit</th>
+                                <th>Low Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="stockTableBody">
+
+                            <tr>
+                                <td colspan="6">
+                                    No stock available.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- PURCHASE -->
+            <!-- ============================= -->
+
+            <section
+                id="purchasePage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Purchase Entry</h2>
+
+                        <p>
+                            Record every incoming stock purchase.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Purchase Date *</label>
+
+                            <input
+                                id="purchaseDate"
+                                type="date"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Supplier *</label>
+
+                            <input
+                                id="purchaseSupplier"
+                                type="text"
+                                placeholder="Supplier"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Supplier Invoice No.</label>
+
+                            <input
+                                id="supplierInvoice"
+                                type="text"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Product *</label>
+
+                            <select id="purchaseProduct">
+
+                                <option value="">
+                                    Select Product
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Weight / Quantity *</label>
+
+                            <input
+                                id="purchaseQuantity"
+                                type="number"
+                                min="0"
+                                step="0.001"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Purchase Rate *</label>
+
+                            <input
+                                id="purchaseRate"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Transport Charge</label>
+
+                            <input
+                                id="purchaseTransport"
+                                type="number"
+                                min="0"
+                                value="0"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Packing Charge</label>
+
+                            <input
+                                id="purchasePacking"
+                                type="number"
+                                min="0"
+                                value="0"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>GST</label>
+
+                            <input
+                                id="purchaseGST"
+                                type="number"
+                                min="0"
+                                value="0"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Other Charges</label>
+
+                            <input
+                                id="purchaseOther"
+                                type="number"
+                                min="0"
+                                value="0"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="purchase-total">
+
+                        <span>Total Purchase Value</span>
+
+                        <strong id="purchaseTotal">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        id="savePurchaseButton"
+                        class="primary-btn large-btn"
+                    >
+                        Save Purchase & Add Stock
+                    </button>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Purchase History</h3>
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Supplier</th>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Rate</th>
+                                <th>Total</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="purchaseHistoryBody">
+
+                            <tr>
+                                <td colspan="6">
+                                    No purchases found.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- CUSTOMER DATA -->
+            <!-- ============================= -->
+
+            <section
+                id="customersPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Customer Data</h2>
+
+                        <p>
+                            Customers who have completed purchases.
+                        </p>
+                    </div>
+
+
+                    <input
+                        id="customerSearch"
+                        class="search-input"
+                        type="search"
+                        placeholder="Name or mobile number"
+                    >
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Mobile</th>
+                                <th>Total Bills</th>
+                                <th>Total Purchase</th>
+                                <th>Last Purchase</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="customersTableBody">
+
+                            <tr>
+                                <td colspan="6">
+                                    No billed customers.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- BILLS -->
+            <!-- ============================= -->
+
+            <section
+                id="billsPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Bills</h2>
+                        <p>Invoice history and editing.</p>
+                    </div>
+
+
+                    <input
+                        id="billSearch"
+                        class="search-input"
+                        type="search"
+                        placeholder="Invoice / customer / mobile"
+                    >
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Payment</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="billsTableBody">
+
+                            <tr>
+                                <td colspan="7">
+                                    No invoices found.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- EXPENSES -->
+            <!-- ============================= -->
+
+            <section
+                id="expensesPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Expenses</h2>
+
+                        <p>
+                            Record shop and operating expenses.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Date</label>
+
+                            <input
+                                id="expenseDate"
+                                type="date"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Category</label>
+
+                            <select id="expenseCategory">
+
+                                <option>Rent</option>
+                                <option>Electricity</option>
+                                <option>Salary</option>
+                                <option>Transport</option>
+                                <option>Packaging</option>
+                                <option>Courier</option>
+                                <option>Marketing</option>
+                                <option>Maintenance</option>
+                                <option>Food</option>
+                                <option>Miscellaneous</option>
+                                <option>Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Amount</label>
+
+                            <input
+                                id="expenseAmount"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Payment Method</label>
+
+                            <select id="expensePayment">
+
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Card</option>
+                                <option>Bank Transfer</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label>Description</label>
+
+                            <textarea
+                                id="expenseDescription"
+                                placeholder="Expense details"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        id="saveExpenseButton"
+                        class="primary-btn"
+                    >
+                        Save Expense
+                    </button>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Payment</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="expenseTableBody">
+
+                            <tr>
+                                <td colspan="6">
+                                    No expenses recorded.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- REPORTS -->
+            <!-- ============================= -->
+
+            <section
+                id="reportsPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Monthly Reports</h2>
+
+                        <p>
+                            Sales, purchase, stock, expense and profit reports.
+                        </p>
+                    </div>
+
+
+                    <input
+                        id="reportMonth"
+                        type="month"
+                    >
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Total Sales</span>
+
+                        <h3 id="reportSales">
+                            ₹0
+                        </h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Cost of Goods Sold</span>
+
+                        <h3 id="reportCOGS">
+                            ₹0
+                        </h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Total Purchases</span>
+
+                        <h3 id="reportPurchases">
+                            ₹0
+                        </h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Expenses</span>
+
+                        <h3 id="reportExpenses">
+                            ₹0
+                        </h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Gross Profit</span>
+
+                        <h3 id="reportGrossProfit">
+                            ₹0
+                        </h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Net Profit</span>
+
+                        <h3 id="reportNetProfit">
+                            ₹0
+                        </h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Total Bills</span>
+
+                        <h3 id="reportBillCount">
+                            0
+                        </h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <span>Customers</span>
+
+                        <h3 id="reportCustomerCount">
+                            0
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Product Sales Report</h3>
+                            <p>Product-wise monthly performance.</p>
+                        </div>
+
+                        <button
+                            id="printReportButton"
+                            class="secondary-btn"
+                        >
+                            Print Report
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Purchased</th>
+                                <th>Sold</th>
+                                <th>Revenue</th>
+                                <th>Cost</th>
+                                <th>Gross Profit</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="productReportBody">
+
+                            <tr>
+                                <td colspan="6">
+                                    Select month to generate report.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- SETTINGS -->
+            <!-- ============================= -->
+
+            <section
+                id="settingsPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Invoice and store configuration.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Business Name</label>
+
+                            <input
+                                id="businessName"
+                                value="AURA PREMIUM NUTS"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Phone Number</label>
+
+                            <input
+                                id="businessPhone"
+                                type="tel"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>GST Number</label>
+
+                            <input
+                                id="businessGST"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Invoice Prefix</label>
+
+                            <input
+                                id="invoicePrefix"
+                                value="AURA"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label>Business Address</label>
+
+                            <textarea
+                                id="businessAddress"
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Default Print Size</label>
+
+                            <select id="printSize">
+
+                                <option value="80mm">
+                                    80mm Thermal
+                                </option>
+
+                                <option value="58mm">
+                                    58mm Thermal
+                                </option>
+
+                                <option value="a4">
+                                    A4 Invoice
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        id="saveSettingsButton"
+                        class="primary-btn"
+                    >
+                        Save Settings
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- MANUAL ITEM MODAL -->
+    <!-- ============================= -->
+
+    <div
+        id="manualItemModal"
+        class="modal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <h3>Add Manual Item</h3>
+
+                <button
+                    id="closeManualItemModal"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label>Product Name</label>
+
+                    <input
+                        id="manualProductName"
+                        type="text"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Quantity / Weight</label>
+
+                    <input
+                        id="manualQuantity"
+                        type="number"
+                        min="0"
+                        step="0.001"
+                        value="1"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Unit</label>
+
+                    <select id="manualUnit">
+
+                        <option value="pcs">
+                            Pcs
+                        </option>
+
+                        <option value="kg">
+                            KG
+                        </option>
+
+                        <option value="gram">
+                            Gram
+                        </option>
+
+                        <option value="packet">
+                            Packet
+                        </option>
+
+                        <option value="box">
+                            Box
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Rate</label>
+
+                    <input
+                        id="manualRate"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Discount</label>
+
+                    <input
+                        id="manualDiscount"
+                        type="number"
+                        min="0"
+                        value="0"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>GST %</label>
+
+                    <input
+                        id="manualGST"
+                        type="number"
+                        min="0"
+                        value="0"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="confirmManualItem"
+                class="primary-btn large-btn"
+            >
+                Add To Bill
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- STOCK MODAL -->
+    <!-- ============================= -->
+
+    <div
+        id="stockModal"
+        class="modal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <h3 id="stockModalTitle">
+                    Stock Adjustment
+                </h3>
+
+                <button
+                    id="closeStockModal"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <input
+                id="stockProductId"
+                type="hidden"
+            >
+
+
+            <div class="form-group">
+
+                <label>Action</label>
+
+                <select id="stockAction">
+
+                    <option value="add">
+                        Add Stock
+                    </option>
+
+                    <option value="remove">
+                        Remove Stock
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Quantity / Weight</label>
+
+                <input
+                    id="stockQuantity"
+                    type="number"
+                    min="0"
+                    step="0.001"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Reason</label>
+
+                <select id="stockReason">
+
+                    <option value="purchase">
+                        Purchase
+                    </option>
+
+                    <option value="damage">
+                        Damage
+                    </option>
+
+                    <option value="expired">
+                        Expired
+                    </option>
+
+                    <option value="sample">
+                        Sample
+                    </option>
+
+                    <option value="personal">
+                        Personal Use
+                    </option>
+
+                    <option value="adjustment">
+                        Stock Adjustment
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Note</label>
+
+                <textarea
+                    id="stockNote"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                id="saveStockAdjustment"
+                class="primary-btn"
+            >
+                Save Stock Entry
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- CUSTOMER HISTORY MODAL -->
+    <!-- ============================= -->
+
+    <div
+        id="customerHistoryModal"
+        class="modal"
+    >
+
+        <div class="modal-card large-modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3 id="historyCustomerName">
+                        Customer
+                    </h3>
+
+                    <p id="historyCustomerPhone">
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="closeCustomerHistory"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="customer-history-summary">
+
+                <div>
+                    <span>Total Bills</span>
+                    <strong id="historyBillCount">0</strong>
+                </div>
+
+                <div>
+                    <span>Total Purchase</span>
+                    <strong id="historyPurchaseTotal">
+                        ₹0
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Date</th>
+                        <th>Payment</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="customerHistoryBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- TOAST -->
+    <!-- ============================= -->
+
+    <div
+        id="toast"
+        class="toast"
+    ></div>
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================= -->
+<script
+    src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js">
+</script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="barcode.js"></script>
+    <script type="module" src="billing.js"></script>
+    <script type="module" src="stock.js"></script>
+    <script type="module" src="reports.js"></script>
+
+</body>
+</html>
